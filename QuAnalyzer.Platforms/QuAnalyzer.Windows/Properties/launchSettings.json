@@ -1,7 +1,0 @@
-{
-  "profiles": {
-    "QuAnalyzer.Uno.Windows": {
-      "commandName": "MsixPackage"
-    }
-  }
-}
