@@ -33,7 +33,7 @@ public class ComparerDefinition<T> : ObservableObject
     {
     }
 
-    public ComparerDefinition(SourcesMapper s, IComparer comparer, Func<IQueryable, string[], IEnumerable<T>> map, Func<object, Type[], T>? convert = null)
+    public ComparerDefinition(SourcesMapper s, IComparer comparer, Func<IQueryable, string[], IEnumerable<T>> map, Func<object?, Type[], T>? convert = null)
     {
         var keycount = s.AllMappings.Count(m => m.IsKey);
 

@@ -1,0 +1,56 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Uno Desktop (net10.0-desktop)",
+            "type": "coreclr",
+            "request": "launch",
+            "program": "${workspaceFolder}/QuAnalyzer/bin/Debug/net10.0-desktop/QuAnalyzer.exe",
+            "args": [],
+            "cwd": "${workspaceFolder}/QuAnalyzer",
+            "env": {
+                "DOTNET_ENVIRONMENT": "Development",
+                "DOTNET_MODIFIABLE_ASSEMBLIES": "debug"
+            },
+            "console": "internalConsole",
+            "stopAtEntry": false,
+            "justMyCode": true
+        },
+        {
+            "name": "Uno Windows (net10.0-windows10.0.19041.0)",
+            "type": "coreclr",
+            "request": "launch",
+            "program": "${workspaceFolder}/QuAnalyzer/bin/Debug/net10.0-windows10.0.19041.0/QuAnalyzer.exe",
+            "args": [],
+            "cwd": "${workspaceFolder}/QuAnalyzer",
+            "env": {
+                "DOTNET_ENVIRONMENT": "Development",
+                "DOTNET_MODIFIABLE_ASSEMBLIES": "debug"
+            },
+            "console": "internalConsole",
+            "stopAtEntry": false,
+            "justMyCode": true
+        },
+        {
+            "name": "Uno WebAssembly (localhost)",
+            "type": "pwa-msedge",
+            "request": "launch",
+            "url": "http://localhost:5000/",
+            "webRoot": "${workspaceFolder}/QuAnalyzer/bin/Debug/net10.0-browserwasm/AppBundle",
+            "presentation": {
+                "group": "uno",
+                "order": 3
+            },
+            "browserLaunchLocation": "workspace",
+            "runtimeArgs": ["--remote-debugging-port=9222"],
+            "postDebugTask": "terminate: uno-wasm-devserver",
+            "skipFiles": [
+                "<node_internals>/**",
+                "**/blazor.webassembly.js"
+            ]
+        }
+    ]
+}

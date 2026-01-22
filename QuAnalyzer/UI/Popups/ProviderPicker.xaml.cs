@@ -40,7 +40,7 @@ public partial class ProviderPicker : Page
 
         if (NetworkHelper.Instance.ConnectionInformation.IsInternetAvailable)
         {
-            isNugetAccessible = true;
+            IsNugetAccessible = true;
             NugetPackages = await NugetManager.SearchPackages("Wokhan.Data.Providers.", "Wokhan.Data.Providers");
         }
         else
@@ -52,7 +52,7 @@ public partial class ProviderPicker : Page
     [RelayCommand(CanExecute = nameof(CanExecuteCreateProvider))]
     private void CreateProvider()
     {
-        Frame.Navigate(typeof(ProviderEditor), ((DataProviderDefinition)selectedProviderDefinition).Name);
+        Frame.Navigate(typeof(ProviderEditor), ((DataProviderDefinition)SelectedProviderDefinition).Name);
     }
 
     private bool CanExecuteCreateProvider => SelectedProviderDefinition is DataProviderDefinition;

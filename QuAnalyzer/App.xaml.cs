@@ -6,6 +6,7 @@ using QuAnalyzer.Core.Project;
 using QuAnalyzer.UI.Pages;
 
 using System.Globalization;
+using System.Runtime.InteropServices;
 
 using Windows.ApplicationModel;
 using Windows.ApplicationModel.Activation;
@@ -35,7 +36,7 @@ public sealed partial class App : Application
     //public string Copyright { get { return _appBase.Info.Copyright; } }
     public string Copyright { get; } = "";
 
-    public string HelpLink { get; } = "https://www.wokhan.com";
+    public string HelpLink { get; } = "https://wokhan.github.io";
 
     /// <summary>
     /// Initializes the singleton application object.  This is the first line of authored code
@@ -54,7 +55,7 @@ public sealed partial class App : Application
         CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
 
         var assemblyName = Assembly.GetExecutingAssembly().GetName();
-        ApplicationInfo = $"{assemblyName.Name} - v{assemblyName.Version} ({assemblyName.ProcessorArchitecture})";
+        ApplicationInfo = $"{assemblyName.Name} - v{assemblyName.Version} ({RuntimeInformation.ProcessArchitecture})";
 
         // Always start with a fresh project
         CurrentProject = new ProjectSettings();

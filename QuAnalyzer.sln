@@ -7,6 +7,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	ProjectSection(SolutionItems) = preProject
 		.editorconfig = .editorconfig
 		WinUI migration.txt = WinUI migration.txt
+		README.md = README.md
+		LICENSE = LICENSE
 	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "QuAnalyzer.Features.Tests", "QuAnalyzer.Tests\QuAnalyzer.Features.Tests.csproj", "{D52514C5-F1DE-4EEF-9619-C47966E6C335}"
@@ -95,8 +97,6 @@ Global
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {4BB7C6B8-DAF4-4E01-B502-9E26075F82B2}
-	EndGlobalSection
-	GlobalSection(SharedMSBuildProjectFiles) = preSolution
 	EndGlobalSection
 	GlobalSection(Performance) = preSolution
 		HasPerformanceSessions = true

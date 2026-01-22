@@ -6,7 +6,7 @@ public partial class StatisticsHolder : ObservableObject
 {
     public IQueryable Source { get; set; }
     public string Name { get; set; }
-    public ObservableCollection<OccurencesResult> Occurences { get; } = new ObservableCollection<OccurencesResult>();
+    public ObservableCollection<OccurencesResult> Occurences { get; } = [];
 
     [ObservableProperty]
     private StatsResult _statistics;
@@ -19,7 +19,7 @@ public partial class StatisticsHolder : ObservableObject
     private async void UpdateOccurences(ColumnDescription column)
     {
         var occurences = await Task.Run(() => OccurencesResult.CountOccurences(Source, column));
-        Occurences.AddAll(occurences);
+        Occurences.AddRange(occurences);
     }
 
     internal void Update(ColumnDescription h)

@@ -189,7 +189,7 @@ public partial class DetailsWindow : Page
                 Binding = new Binding() { Path = new PropertyPath($"[{i}]") }
             });
 
-            gridData.Columns.AddAll(columns);
+            gridData.Columns.AddRange(columns);
             //headers.Select((h, i) => new ColumnDescription() { Name = $"it[{i}]", DisplayName = h + (i < keysCount ? "*" : "") }).ToList();
             gridData.ItemsSource = data;
         }

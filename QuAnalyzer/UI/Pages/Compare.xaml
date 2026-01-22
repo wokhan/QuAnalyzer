@@ -7,6 +7,7 @@
       xmlns:comparison="using:QuAnalyzer.Features.Comparison" 
       xmlns:popups="using:QuAnalyzer.UI.Popups" 
       xmlns:pages="using:QuAnalyzer.UI.Pages"
+      xmlns:sys="using:System"
       x:Class="QuAnalyzer.UI.Pages.Compare"
       x:Name="thisPage"
       mc:Ignorable="d"
@@ -68,7 +69,7 @@
                 <AppBarButton Label="Create report" ToolTipService.ToolTip="Create report" Icon="SaveLocal" Command="{x:Bind GlobalReportCommand}" />
             </CommandBar>
             <Grid controls:DockPanel.Dock="Bottom" Height="30" VerticalAlignment="Center" HorizontalAlignment="Stretch" Background="{ThemeResource ControlFillColorDefault}">
-                <ProgressBar Background="Black" Grid.Column="1" HorizontalAlignment="Right" Value="{x:Bind CurrentProgress,Mode=OneWay}" IsIndeterminate="{x:Bind CurrentProgress.Equals(-1),Mode=OneWay}" Margin="10,0" Width="200" />
+                <ProgressBar Background="Black" Grid.Column="1" HorizontalAlignment="Right" Value="{x:Bind CurrentProgress,Mode=OneWay}" IsIndeterminate="{x:Bind CurrentProgress, Converter={StaticResource doubleEqualsMinusOne},Mode=OneWay}" Margin="10,0" Width="200" />
             </Grid>
             <ScrollViewer>
                 <ItemsControl ItemsSource="{x:Bind ComparisonInstances,Mode=OneWay}" x:Name="allProgress">
@@ -139,8 +140,8 @@
                                         <ColumnDefinition />
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Text="Item" Style="{StaticResource Header}" />
-                                    <TextBlock Text="{x:Bind x:String.Format('Source: {0}', SourceName)}" Grid.Row="1" />
-                                    <TextBlock Text="{x:Bind x:String.Format('Target: {0}', TargetName)}" Grid.Row="2" />
+                                    <TextBlock Text="{x:Bind sys:String.Format('Source: {0}', SourceName)}" Grid.Row="1" />
+                                    <TextBlock Text="{x:Bind sys:String.Format('Target: {0}', TargetName)}" Grid.Row="2" />
                                     <TextBlock Text="Count" Grid.Column="1" Style="{StaticResource Header}" />
                                     <TextBlock Text="{x:Bind Results.Source.Count,Mode=OneWay}" Grid.Row="1" Grid.Column="1" />
                                     <TextBlock Text="{x:Bind Results.Target.Count,Mode=OneWay}" Grid.Row="2" Grid.Column="1" />

@@ -14,7 +14,7 @@ public partial class GlobalTask : ObservableObject
 
     public CancellationTokenSource CancellationTokenSource { get; } = new CancellationTokenSource();
 
-    public static ObservableCollection<GlobalTask> Tasks { get; } = new();
+    public static ObservableCollection<GlobalTask> Tasks { get; } = [];
 
     public static GlobalTask AddNew(string title)
     {

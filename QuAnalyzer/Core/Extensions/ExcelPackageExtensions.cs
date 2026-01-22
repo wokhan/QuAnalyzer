@@ -196,7 +196,7 @@ public static class ExcelPackageExtensions
             InitializeWithWindow.Initialize(filePicker, hwnd);
 #endif
 
-            filePicker.FileTypeChoices.Add("Excel 2007", new[] { ".xlsx" });
+            filePicker.FileTypeChoices.Add("Excel 2007", [".xlsx"]);
 
             var file = await filePicker.PickSaveFileAsync();
             if (file is not null)

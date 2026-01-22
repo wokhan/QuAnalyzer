@@ -6,6 +6,7 @@
       xmlns:pages="using:QuAnalyzer.UI.Pages"
       xmlns:helpers="using:QuAnalyzer.Core.Helpers" 
       xmlns:bases="using:Wokhan.Data.Providers.Bases"
+      xmlns:sys="using:System"
       xmlns:animations="using:CommunityToolkit.WinUI.UI.Animations" xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls"
       x:Name="me"
       mc:Ignorable="d" 
@@ -56,7 +57,7 @@
                                 </Image.Source>
                             </Image>-->
                             <TextBlock Grid.Column="1" Text="{x:Bind Name}" FontWeight="Bold" />
-                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Bind x:String.Format('Author: {0}',Copyright)}" FontStyle="Italic" FontSize="12" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Bind sys:String.Format('Author: {0}',Copyright)}" FontStyle="Italic" FontSize="12" />
                             <TextBlock Grid.Row="2" Grid.Column="1" TextWrapping="Wrap" Text="{x:Bind Description}" />
                             <Border Grid.ColumnSpan="3" Grid.RowSpan="2" HorizontalAlignment="Right" VerticalAlignment="Center" Background="{ThemeResource AccentAAFillColorDefaultBrush}" CornerRadius="10">
                                 <TextBlock Padding="20,5" Text="{x:Bind TypeTag}" />

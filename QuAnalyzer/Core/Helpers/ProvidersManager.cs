@@ -8,7 +8,7 @@ namespace QuAnalyzer.Core.Helpers;
 
 public static class ProvidersManager
 {
-    public static ObservableCollection<DataProviderDefinition> Providers { get; } = new();
+    public static ObservableCollection<DataProviderDefinition> Providers { get; } = [];
 
     static ProvidersManager()
     {
@@ -29,7 +29,7 @@ public static class ProvidersManager
             }
         }
 
-        Providers.AddAll(DataProviders.AllProviders.Except(Providers));
+        Providers.AddRange(DataProviders.AllProviders.Except(Providers));
     }
 
     internal static async Task InstallFromNuget(NugetPackage package, string framework, string cachePath, string targetPath)
@@ -57,7 +57,7 @@ public static class ProvidersManager
 
         DataProviders.AddPath(targetPath);
 
-        Providers.AddAll(DataProviders.AllProviders.Except(Providers));
+        Providers.AddRange(DataProviders.AllProviders.Except(Providers));
     }
 
 }

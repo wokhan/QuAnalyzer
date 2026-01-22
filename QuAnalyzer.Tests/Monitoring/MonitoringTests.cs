@@ -1,6 +1,5 @@
 ﻿
 using Wokhan.Data.Providers;
-using Wokhan.Data.Providers.Embedded;
 
 using Xunit;
 
@@ -14,7 +13,7 @@ public class MonitoringTests
         var item = new TestDefinition() { Type = "COUNTALL", RunWhenStarted = true, Provider = new RandomDataProvider(), Repository = "Address book" };
         var instance = item.CreateInstance();
 
-        Monitoring.Run(new[] { instance }, null, null, 1, 1, 1);
+        Monitoring.Run([instance], null, null, 1, 1, 1);
 
         Assert.Equal(TestCaseStatus.DONE, instance.Status);
     }

@@ -5,6 +5,7 @@
           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
           xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
           xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+          xmlns:sys="using:System"
           mc:Ignorable="d"
           xmlns:myself="using:QuAnalyzer.UI.Controls"
     xmlns:triggers="using:CommunityToolkit.WinUI.UI.Triggers"
@@ -47,9 +48,9 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <TextBlock VerticalAlignment="Center" Margin="20,0" FontSize="12" Text="{x:Bind x:String.Format(x:Null, '{0} / {1} item(s) loaded', LoadedCount, ItemsCount), Mode=OneWay}" />
-            <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{x:Bind x:String.Format('Status: {0}',Status),Mode=OneWay,TargetNullValue='-'}" FontSize="12" />
-            <ProgressBar x:Name="progressBar" Height="5" Background="{ThemeResource SystemChromeBlackHighColor}" Grid.Column="2" Value="{x:Bind LoadingProgress,Mode=OneWay}" IsIndeterminate="{x:Bind LoadingProgress.Equals(-1),Mode=OneWay}" Margin="10,0" Width="200" />
+            <TextBlock VerticalAlignment="Center" Margin="20,0" FontSize="12" Text="{x:Bind sys:String.Format(x:Null, '{0} / {1} item(s) loaded', LoadedCount, ItemsCount), Mode=OneWay}" />
+            <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="{x:Bind sys:String.Format('Status: {0}',Status),Mode=OneWay,TargetNullValue='-'}" FontSize="12" />
+            <ProgressBar x:Name="progressBar" Height="5" Background="{ThemeResource SystemChromeBlackHighColor}" Grid.Column="2" Value="{x:Bind LoadingProgress,Mode=OneWay}" IsIndeterminate="{x:Bind LoadingProgress,Converter={StaticResource doubleEqualsMinusOne},Mode=OneWay}" Margin="10,0" Width="200" />
         </Grid>
         <Grid controls:DockPanel.Dock="Right" Width="250" Visibility="{x:Bind btnAggregate.IsChecked.Value,Converter={StaticResource boolToVisibilityConverter},Mode=OneWay}" Background="{ThemeResource ControlFillColorDefault}">
             <Grid.RowDefinitions>

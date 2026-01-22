@@ -42,11 +42,11 @@ public partial class ProjectSettings : ObservableValidator
     //}
 
     [JsonProperty(ItemIsReference = true)]
-    public ObservableCollection<IDataProvider> CurrentProviders { get; } = new();
+    public ObservableCollection<IDataProvider> CurrentProviders { get; } = [];
 
-    public ObservableCollection<TestDefinition> TestDefinitions { get; } = new();
+    public ObservableCollection<TestDefinition> TestDefinitions { get; } = [];
 
-    public ObservableCollection<SourcesMapper> SourceMapper { get; } = new();
+    public ObservableCollection<SourcesMapper> SourceMapper { get; } = [];
 
     [ObservableProperty]
     private bool useSingleMapping;
@@ -54,7 +54,7 @@ public partial class ProjectSettings : ObservableValidator
     public SourcesMapper SingleMapper { get; } = new();
 
     [RelayCommand]
-    private async void PickFile()
+    private async Task PickFile()
     {
         var filePicker = new FileOpenPicker()
         {
@@ -76,12 +76,12 @@ public partial class ProjectSettings : ObservableValidator
     }
 
     [RelayCommand]
-    public async void Open(string path)
+    public async Task Open(string path)
     {
         Open(await StorageFile.GetFileFromPathAsync(path));
     }
 
-    public async void Open(StorageFile file)
+    public async Task Open(StorageFile file)
     {
         try
         {
@@ -148,7 +148,7 @@ public partial class ProjectSettings : ObservableValidator
     }
 
     [RelayCommand]
-    public async void SaveAs()
+    public async Task SaveAs()
     {
         var filePicker = new FileSavePicker()
         {
@@ -161,7 +161,7 @@ public partial class ProjectSettings : ObservableValidator
         InitializeWithWindow.Initialize(filePicker, hwnd);
 #endif
 
-        filePicker.FileTypeChoices.Add("QuAnalyzer project file", new[] { ".qap" });
+        filePicker.FileTypeChoices.Add("QuAnalyzer project file", [".qap"]);
 
         var file = await filePicker.PickSaveFileAsync();
         if (file is not null)

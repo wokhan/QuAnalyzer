@@ -29,7 +29,7 @@ namespace QuAnalyzer.UI.Popups
 
         private Window host;
 
-#if HAS_UNO
+#if !HAS_UNO
         public event WindowClosedEventHandler Closed
         {
             add { host.Closed += value; }

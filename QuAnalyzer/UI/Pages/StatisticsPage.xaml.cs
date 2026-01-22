@@ -8,7 +8,7 @@ namespace QuAnalyzer.UI.Pages;
 [ObservableObject]
 public partial class StatisticsPage : Page
 {
-    public string[] ChartTypes { get; } = new[] { "Pie", "Bar", "Doughnut" };
+    public string[] ChartTypes { get; } = ["Pie", "Bar", "Doughnut"];
 
     [ObservableProperty]
     private string _chartType = "Pie";
@@ -25,7 +25,7 @@ public partial class StatisticsPage : Page
     [ObservableProperty]
     private bool _autoCompute;
 
-    public ObservableCollection<StatisticsHolder> ComputedStats { get; } = new ObservableCollection<StatisticsHolder>();
+    public ObservableCollection<StatisticsHolder> ComputedStats { get; } = [];
 
 
     public StatisticsPage()
@@ -44,7 +44,7 @@ public partial class StatisticsPage : Page
             return;
         }
 
-        if (_autoCompute)
+        if (AutoCompute)
         {
             Run();
         }
@@ -55,7 +55,7 @@ public partial class StatisticsPage : Page
     private bool CanExecuteRun => App.Instance.CurrentSelection is not (null, null);
 
     [RelayCommand(CanExecute = nameof(CanExecuteRun))]
-    private async void Run()
+    private async Task Run()
     {
         var (provider, repository) = App.Instance.CurrentSelection;
 
@@ -80,7 +80,7 @@ public partial class StatisticsPage : Page
                 Status = "Analyzing...";
                 Progress = -1;
 
-                ComputedStats.AddAll(results.Values);
+                ComputedStats.AddRange(results.Values);
                 headers.AsParallel().ForAll(h => results[h].Update(h));
 
                 Status = "Done!";

@@ -123,7 +123,8 @@ public static class Monitoring
                         {
                             q = q.Where(definition.Filter);
                         }
-                        var data = q.Select($"new({definition.Attributes})").AsEnumerable().ToList();
+                        //TODO: check if ToDynamicList reflects what I wanted... not sure about that but I used ToList previously ?!
+                        var data = q.Select($"new({definition.Attributes})").ToDynamicList();
                         if (definition.Type == MonitoringModes.CHECKVAL)
                         {
                             results.Data = data;

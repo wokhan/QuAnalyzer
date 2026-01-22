@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Common.Collections;
 using CommunityToolkit.WinUI;
-
+using System.Data;
 using System.Linq.Expressions;
 using System.Threading;
 
@@ -9,9 +9,9 @@ namespace QuAnalyzer.Core.Extensions;
 public static class QueryableExtensions
 {
 
-    private static Dictionary<Type, Type> cachedTypes = new Dictionary<Type, Type>();
+    private static Dictionary<Type, Type> cachedTypes = [];
 
-    public static IEnumerable AsIncremental(this IQueryable query, int itemsPerPage = 20, Action onStartLoading = null, Action onEndLoading = null, Action<Exception> onError = null)
+    public static IEnumerable AsIncremental(this IQueryable query, int itemsPerPage = 20, Action? onStartLoading = null, Action? onEndLoading = null, Action<Exception>? onError = null)
     {
         Type elementType = query.ElementType;
         if (!cachedTypes.TryGetValue(elementType, out var sourceGenericType))
@@ -22,24 +22,20 @@ public static class QueryableExtensions
         var source = Activator.CreateInstance(sourceGenericType, query);
 
         var collectionGenericType = typeof(IncrementalLoadingCollection<,>).MakeGenericType(sourceGenericType, elementType);
-        
-        var ret = (IEnumerable)Activator.CreateInstance(collectionGenericType, source, itemsPerPage, onStartLoading, onEndLoading, onError);
+
+        var ret = (IEnumerable?)Activator.CreateInstance(collectionGenericType, source, itemsPerPage, onStartLoading, onEndLoading, onError) ?? throw new Exception("Could not create IncrementalLoadingCollection instance.");
 
         // Hack to allow data to be loaded first
-        var refreshMethod = collectionGenericType.GetMethod("RefreshAsync");
+        var refreshMethod = collectionGenericType.GetMethod(nameof(IncrementalLoadingCollection<,>.RefreshAsync))!;
+        
         refreshMethod.Invoke(ret, null);
 
         return ret;
     }
 
-    public class IncrementalSource<T> : IIncrementalSource<T>
+    public class IncrementalSource<T>(IQueryable<T> query) : IIncrementalSource<T>
     {
-        IQueryable<T> source;
-
-        public IncrementalSource(IQueryable<T> query)
-        {
-            source = query;
-        }
+        readonly IQueryable<T> source = query;
 
         public async Task<IEnumerable<T>> GetPagedItemsAsync(int pageIndex, int pageSize, CancellationToken cancellationToken = default(CancellationToken))
         {
@@ -59,7 +55,7 @@ public static class QueryableExtensions
 
         //TODO: rename the other method to get the right one directly
         var m = typeof(QueryableExtensions).GetMethods(BindingFlags.Public | BindingFlags.Static).Where(method => method.IsGenericMethod && method.Name == nameof(AsObjectCollection)).First().MakeGenericMethod(innertype);
-        return (IEnumerable<object[]>)m.Invoke(null, new object[] { src, properties });
+        return (IEnumerable<object[]>)m.Invoke(null, [src, properties]);
     }
 
     /// <summary>

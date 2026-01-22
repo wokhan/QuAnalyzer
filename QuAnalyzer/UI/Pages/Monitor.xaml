@@ -6,7 +6,8 @@
       xmlns:wctprimitives="using:CommunityToolkit.WinUI.UI.Controls.Primitives"
       xmlns:quanalyzer="using:QuAnalyzer"
       xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls"
-      xmlns:charts="using:LiveChartsCore.SkiaSharpView.Uno.WinUI"
+    xmlns:charts="using:LiveChartsCore.SkiaSharpView.WinUI"
+    xmlns:sys="using:System"
       xmlns:monitoring="using:QuAnalyzer.Features.Monitoring"
       mc:Ignorable="d"
       d:DesignHeight="700" d:DesignWidth="800"
@@ -72,8 +73,8 @@
                                     <RowDefinition />
                                     <RowDefinition />
                                 </Grid.RowDefinitions>
-                                <TextBlock Text="{x:Bind x:String.Format('Attributes: {0}',Attributes)}" />
-                                <TextBlock Grid.Row="1" VerticalAlignment="Center" Text="{x:Bind x:String.Format('{0} preceding steps selected', PrecedingSteps.Count),Mode=OneWay}" />
+                                <TextBlock Text="{x:Bind sys:String.Format('Attributes: {0}', Attributes)}" />
+                                <TextBlock Grid.Row="1" VerticalAlignment="Center" Text="{x:Bind sys:String.Format('{0} preceding steps selected', PrecedingSteps.Count),Mode=OneWay}" />
                             </Grid>
                         </Setter.Value>
                     </Setter>

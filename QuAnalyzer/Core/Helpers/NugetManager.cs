@@ -52,12 +52,12 @@ internal static class NugetManager
 
             var resolverContext = new PackageResolverContext(
                 DependencyBehavior.Lowest,
-                new[] { identity.Id },
+                [identity.Id],
                 Enumerable.Empty<string>(),
                 Enumerable.Empty<PackageReference>(),
                 Enumerable.Empty<PackageIdentity>(),
                 availablePackages,
-                new[] { new PackageSource("https://api.nuget.org/v3/index.json") },
+                [new PackageSource("https://api.nuget.org/v3/index.json")],
                 NullLogger.Instance);
 
             var resolver = new PackageResolver();

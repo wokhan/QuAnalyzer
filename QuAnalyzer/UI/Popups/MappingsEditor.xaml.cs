@@ -45,8 +45,7 @@ public App App => App.Instance;
         base.OnNavigatedTo(e);
 
         InitialMapping = (SourcesMapper)e.Parameter;
-
-        isPopup = GenericPopup.FromPage(this) is not null;
+        IsPopup = GenericPopup.FromPage(this) is not null;
 
         if (IsPopup)
         {
@@ -89,14 +88,13 @@ public App App => App.Instance;
     [RelayCommand]
     private void MapByName()
     {
-        Mapping.AllMappings.ReplaceAll(SourceAttributes.Where(s => TargetAttributes.Contains(s)).Select(s => new SimpleMap(s, s)));
-
+        Mapping.AllMappings.ReplaceWith(SourceAttributes.Where(s => TargetAttributes.Contains(s)).Select(s => new SimpleMap(s, s)));
     }
 
     [RelayCommand]
     private void MapByPosition()
     {
-        Mapping.AllMappings.ReplaceAll(SourceAttributes.Take(TargetAttributes.Count()).Zip(TargetAttributes, (s, i) => new SimpleMap(s, i)));
+        Mapping.AllMappings.ReplaceWith(SourceAttributes.Take(TargetAttributes.Count()).Zip(TargetAttributes, (s, i) => new SimpleMap(s, i)));
     }
 
     private void removeMapping_Click(object sender, RoutedEventArgs e)

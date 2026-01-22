@@ -3,8 +3,7 @@ using NuGet.Protocol.Core.Types;
 
 namespace QuAnalyzer.Core.Helpers;
 
-[ObservableObject]
-public partial class NugetPackage
+public partial class NugetPackage : ObservableObject
 {
     public PackageIdentity Identity { get; init; }
     public string Name { get; init; }

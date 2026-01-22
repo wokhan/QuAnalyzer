@@ -15,7 +15,7 @@ using System.Linq.Dynamic.Core;
 
 using Windows.Storage.Pickers;
 using Windows.UI.Core;
-
+using Wokhan.Collections.Generic.Extensions;
 using Wokhan.Data.Providers.Contracts;
 
 namespace QuAnalyzer.UI.Pages;
@@ -29,13 +29,13 @@ public partial class Compare : Page
     /// </summary>
     public App App => App.Instance;
 
-    public ObservableCollection<LocalComparerDefinition> ComparisonInstances { get; } = new();
+    public ObservableCollection<LocalComparerDefinition> ComparisonInstances { get; } = [];
 
     private int cpdCount = 0;
 
-    private readonly Dictionary<ComparerDefinition<object[]>, GenericPopup> openWindows = new();
+    private readonly Dictionary<ComparerDefinition<object[]>, GenericPopup> openWindows = [];
 
-    private readonly Dictionary<string, int> progressDC = new();
+    private readonly Dictionary<string, int> progressDC = [];
 
     [ObservableProperty]
     private int currentProgress = 0;
@@ -64,7 +64,7 @@ public partial class Compare : Page
                 var map = allprv.Where(target => target != source && target.Repositories.Keys.Intersect(source.Repositories.Keys).Any())
                                 .SelectMany(target => target.Repositories.Keys.Intersect(source.Repositories.Keys).Select(repository => new SourcesMapper(source, repository, target, repository, true)));
 
-                mappers.AddAll(map);
+                mappers.AddRange(map);
 
                 done.AddRange(map.Select(m => m.Source));
                 done.AddRange(map.Select(m => m.Target));
@@ -125,7 +125,7 @@ public partial class Compare : Page
         openWindows[cmp].Activate();
     }
 
-#if HAS_UNO
+#if !HAS_UNO
     private void dWin_Closed(object sender, CoreWindowEventArgs e)
 #else
     private void dWin_Closed(object sender, WindowEventArgs e)
@@ -257,7 +257,7 @@ public partial class Compare : Page
     }
 
     [RelayCommand(CanExecute = nameof(CanExecuteRun))]
-    private async void Run()
+    private async Task Run()
     {
         CurrentProgress = -1;
 

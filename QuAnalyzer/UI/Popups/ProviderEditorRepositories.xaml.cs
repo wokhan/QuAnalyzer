@@ -29,7 +29,7 @@ public partial class ProviderEditorRepositories : Page
         public object Value { get; set; }
     }
 
-    public ObservableCollection<RepositoryView> Repositories { get; } = new ObservableCollection<RepositoryView>();
+    public ObservableCollection<RepositoryView> Repositories { get; } = [];
 
     protected override void OnNavigatedTo(NavigationEventArgs e)
     {

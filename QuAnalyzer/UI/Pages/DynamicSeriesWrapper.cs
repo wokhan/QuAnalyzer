@@ -29,11 +29,11 @@ public partial class DynamicSeriesWrapper : DependencyObject
         ((DynamicSeriesWrapper)d).Init();
     }
 
-    public ObservableCollection<ISeries> Series { get; } = new();
+    public ObservableCollection<ISeries> Series { get; } = [];
 
-    public IEnumerable<Axis> XAxes { get; } = new[] { xAxis = new Axis() { TextSize = 12, LabelsRotation = -45, MinStep = 1, ForceStepToMin = true, Labels = new ObservableCollection<string>() } };
+    public IEnumerable<Axis> XAxes { get; } = [xAxis = new Axis() { TextSize = 12, LabelsRotation = -45, MinStep = 1, ForceStepToMin = true, Labels = new ObservableCollection<string>() }];
 
-    public IEnumerable<Axis> YAxes { get; } = new[] { new Axis() { MinStep = 1, TextSize = 12 } };
+    public IEnumerable<Axis> YAxes { get; } = [new Axis() { MinStep = 1, TextSize = 12 }];
 
     public DynamicSeriesWrapper() : base() { }
 
@@ -44,31 +44,31 @@ public partial class DynamicSeriesWrapper : DependencyObject
         xAxis.Labels.Clear();
         if (type == "Bar")
         {
-            xAxis.Labels.AddAll(Source.Occurences.Select(f => f.Category));
-            Series.Add(new ColumnSeries<OccurencesResult>() { Values = Source.Occurences, Mapping = MapColumnPoint, TooltipLabelFormatter = DefaultTooltipFormatter, DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.Top });
+            xAxis.Labels.AddRange(Source.Occurences.Select(f => f.Category));
+            Series.Add(new ColumnSeries<OccurencesResult>() { Values = Source.Occurences, Mapping = MapColumnPoint, /*TooltipLabelFormatter = DefaultTooltipFormatter,*/ DataLabelsPosition = LiveChartsCore.Measure.DataLabelsPosition.Top });
             Source.Occurences.CollectionChanged += Frequencies_CollectionChanged;
         }
         else
         {
-            Series.AddAll(Source.Occurences.Select(f => new PieSeries<OccurencesResult>() {Name = f.Category, Values = new[] { f }, InnerRadius = InnerRadius, Mapping = MapPiePoint, TooltipLabelFormatter = DefaultTooltipFormatter, DataLabelsPosition = LiveChartsCore.Measure.PolarLabelsPosition.Start }));
+            Series.AddRange(Source.Occurences.Select(f => new PieSeries<OccurencesResult>() { Name = f.Category, Values = [f], InnerRadius = InnerRadius, Mapping = MapPiePoint, /*TooltipLabelFormatter = DefaultTooltipFormatter,*/ DataLabelsPosition = LiveChartsCore.Measure.PolarLabelsPosition.Start }));
             Source.Occurences.CollectionChanged += Frequencies_CollectionChanged;
         }
     }
 
     private string DefaultTooltipFormatter(ChartPoint p)
     {
-        return $"{p.Context.Label} - {p.PrimaryValue} occurence(s)";
+        return $"{p.Context.Label} - {p.Coordinate.PrimaryValue} occurence(s)";
     }
 
-    private void MapColumnPoint(OccurencesResult v, ChartPoint point)
+    private Coordinate MapColumnPoint(OccurencesResult v, int i)
     {
-        point.PrimaryValue = v.Frequency;
-        point.SecondaryValue = v.CategoryIndex;
+        return new Coordinate(v.Frequency, v.CategoryIndex);
     }
 
-    private void MapPiePoint(OccurencesResult v, ChartPoint point)
+    private Coordinate MapPiePoint(OccurencesResult v, int i)
     {
-        point.PrimaryValue = v.Frequency;
+        // TODO: Set x or y?
+        return new Coordinate(v.Frequency, 0);
     }
 
     private void Frequencies_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
@@ -77,11 +77,11 @@ public partial class DynamicSeriesWrapper : DependencyObject
         {
             if (type == "Bar")
             {
-                xAxis.Labels.AddAll(e.NewItems.Cast<OccurencesResult>().Select(f => f.Category));
+                xAxis.Labels.AddRange(e.NewItems.Cast<OccurencesResult>().Select(f => f.Category));
             }
             else
             {
-                Series.AddAll(e.NewItems.Cast<OccurencesResult>().Select(value => new PieSeries<OccurencesResult>() { Name = value.Category, Values = new[] { value }, InnerRadius = InnerRadius, Mapping = MapPiePoint }));
+                Series.AddRange(e.NewItems.Cast<OccurencesResult>().Select(value => new PieSeries<OccurencesResult>() { Name = value.Category, Values = [value], InnerRadius = InnerRadius, Mapping = MapPiePoint }));
             }
         }
     }

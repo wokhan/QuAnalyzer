@@ -35,7 +35,7 @@ public partial class ProviderEditor : Page
 
     private bool isNewProvider;
 
-    public bool HasMultipleItems => (expParameters?.Count > 1);
+    public bool HasMultipleItems => ExpParameters?.Count > 1;
 
     public class RepositoryView
     {
@@ -44,7 +44,7 @@ public partial class ProviderEditor : Page
         public object Value { get; set; }
     }
 
-    public ObservableCollection<RepositoryView> Repositories { get; } = new ObservableCollection<RepositoryView>();
+    public ObservableCollection<RepositoryView> Repositories { get; } = [];
 
     protected override void OnNavigatedTo(NavigationEventArgs e)
     {
@@ -53,7 +53,7 @@ public partial class ProviderEditor : Page
         if (e.Parameter is string)
         {
             isNewProvider = true;
-            CurrentProvider = DataProviders.CreateInstance((string)e.Parameter, new Dictionary<string, object>());
+            CurrentProvider = DataProviders.CreateInstance((string)e.Parameter, []);
         }
         else
         {
@@ -133,7 +133,7 @@ public partial class ProviderEditor : Page
     }
 
     [RelayCommand]
-    private async void ShowFileDialog(DataProviderMemberDefinition definition)
+    private async Task ShowFileDialog(DataProviderMemberDefinition definition)
     {
         var filePicker = new FileOpenPicker()
         {

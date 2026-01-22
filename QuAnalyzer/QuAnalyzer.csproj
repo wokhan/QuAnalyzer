@@ -1,6 +1,7 @@
 <Project Sdk="Uno.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net10.0-windows10.0.19041.0;net10.0-browserwasm;net10.0-desktop</TargetFrameworks>
+    <!-- <TargetFrameworks>net10.0-windows10.0.19041.0;net10.0-browserwasm;net10.0-desktop</TargetFrameworks> -->
+    <TargetFrameworks>net10.0-windows10.0.26100;net10.0-desktop</TargetFrameworks>
     <OutputType>Exe</OutputType>
     <UnoSingleProject>true</UnoSingleProject>
     <ApplicationTitle>QuAnalyzer</ApplicationTitle>
@@ -12,31 +13,31 @@
     <ApplicationIcon>Resources\IconNew.ico</ApplicationIcon>
     <ApplicationManifest>Platforms\Windows\app.manifest</ApplicationManifest>
     <UnoFeatures>
-      Material;
       Toolkit;
       Logging;
       Mvvm;
       Navigation;
+      ThemeService;
       SkiaRenderer;
+      UnoToolkitVersion;
     </UnoFeatures>
+
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="10.0.2" />
-    <PackageReference Include="Uno.UI.Adapter.Microsoft.Extensions.Logging" Version="6.4.242" />
-    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <!-- <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" /-->
     <PackageReference Include="Uno.CommunityToolkit.WinUI.Connectivity" Version="7.1.204" />
     <PackageReference Include="Uno.CommunityToolkit.WinUI.UI" Version="7.1.204" />
     <PackageReference Include="Uno.CommunityToolkit.WinUI.UI.Controls" Version="7.1.204" />
     <PackageReference Include="Uno.CommunityToolkit.WinUI.UI.Animations" Version="7.1.204" />
-    <PackageReference Include="LiveChartsCore.SkiaSharpView.Uno.WinUI" Version="2.0.0-rc6" />
+    <PackageReference Include="LiveChartsCore.SkiaSharpView.Uno.WinUI" Version="2.0.0-rc6.1" />
     <PackageReference Include="EPPlus" Version="8.4.1" />
     <PackageReference Include="System.Diagnostics.PerformanceCounter" Version="10.0.2" />
     <PackageReference Include="Wokhan.Data.Providers" Version="0.8.7-beta" />
-    <PackageReference Include="Wokhan.UI" Version="0.9.8-beta" />
+    <!-- <PackageReference Include="Wokhan.UI" Version="0.9.8-beta" /> -->
     <PackageReference Include="NuGet.Protocol" Version="7.0.1" />
     <PackageReference Include="NuGet.Resolver" Version="7.0.1" />
-    <PackageReference Include="Uno.WinUI.DevServer" Version="6.4.242" Condition="'$(Configuration)'=='Debug'" />
+    <!-- <PackageReference Include="Uno.WinUI.DevServer" Version="6.4.242" Condition="'$(Configuration)'=='Debug'" /> -->
   </ItemGroup>
 
   <ItemGroup>
@@ -54,7 +55,7 @@
     <Content Include="Resources\IconNew.ico" />
     <Content Include="Resources\IconNew.png" />
     <Content Include="Resources\IconNewTrans.ico" />
-    <None Include="providers\donotremove.txt" />
+    <None Include="providers\donotremove.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="Example.qap" />
   </ItemGroup>
 

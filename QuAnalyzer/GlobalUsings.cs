@@ -14,6 +14,6 @@ global using System.Threading.Tasks;
 global using Microsoft.UI.Xaml;
 global using Microsoft.UI.Xaml.Controls;
 
-global using Wokhan.Collections.Generic.Extensions;
+// global using Wokhan.Collections.Generic.Extensions;
 global using Wokhan.Core.Extensions;
 

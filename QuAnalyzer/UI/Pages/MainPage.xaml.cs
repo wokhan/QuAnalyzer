@@ -42,7 +42,7 @@ public partial class MainPage : Page
 
     public string AppName { get; } = $"QuAnalyzer {Assembly.GetExecutingAssembly().GetName().Version}";
 
-    public ObservableCollection<dynamic> Messages { get; } = new ObservableCollection<dynamic>();
+    public ObservableCollection<dynamic> Messages { get; } = [];
 
     public MainPage()
     {

@@ -33,7 +33,7 @@ public static class DataGridExtensions
             InitializeWithWindow.Initialize(filePicker, hwnd);
 #endif
 
-            filePicker.FileTypeChoices.Add(p1, new[] { p1 });
+            filePicker.FileTypeChoices.Add(p1, [p1]);
 
             var file = await filePicker.PickSaveFileAsync();
             if (file is not null)
@@ -93,7 +93,7 @@ public static class DataGridExtensions
                 InitializeWithWindow.Initialize(filePicker, hwnd);
 #endif
 
-                filePicker.FileTypeChoices.Add("Excel 2007", new[] { ".xlsx" });
+                filePicker.FileTypeChoices.Add("Excel 2007", [".xlsx"]);
 
                 var file = await filePicker.PickSaveFileAsync();
                 if (file is not null)

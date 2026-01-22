@@ -6,7 +6,8 @@
       xmlns:test="using:QuAnalyzer.UI.Pages"
       xmlns:stats="using:QuAnalyzer.Features.Statistics"
       xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls" 
-      xmlns:chart="using:LiveChartsCore.SkiaSharpView.Uno.WinUI"
+      xmlns:chart="using:LiveChartsCore.SkiaSharpView.WinUI"
+      xmlns:sys="using:System"
       mc:Ignorable="d" d:DesignHeight="400" d:DesignWidth="840"
       x:Name="me">
     <controls:DockPanel Grid.Row="1" Grid.Column="1">
@@ -27,8 +28,8 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Text="{x:Bind x:String.Format('Status: {0}',Status),Mode=OneWay,TargetNullValue='-'}" FontSize="12" />
-            <ProgressBar Background="{ThemeResource SystemChromeBlackHighColor}" Grid.Column="1" Value="{x:Bind Progress,Mode=OneWay}" IsIndeterminate="{x:Bind Progress.Equals(-1),Mode=OneWay}" Margin="10,0" Width="200" />
+            <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" Text="{x:Bind sys:String.Format('Status: {0}',Status),Mode=OneWay,TargetNullValue='-'}" FontSize="12" />
+            <ProgressBar Background="{ThemeResource SystemChromeBlackHighColor}" Grid.Column="1" Value="{x:Bind Progress,Mode=OneWay}" IsIndeterminate="{x:Bind Progress,Converter={StaticResource doubleEqualsMinusOne},Mode=OneWay}" Margin="10,0" Width="200" />
         </Grid>
         <ScrollViewer>
             <ItemsControl ItemsSource="{x:Bind ComputedStats}">

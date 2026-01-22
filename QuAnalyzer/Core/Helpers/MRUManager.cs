@@ -25,7 +25,7 @@ public static class MRUManager
         }
         catch
         {
-            return new List<string>();
+            return [];
         }
     }
 

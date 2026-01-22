@@ -2,7 +2,7 @@
 
 public class GenericMethodHelper
 {
-    private static Dictionary<(string, Type), MethodInfo> methodCache = new();
+    private static Dictionary<(string, Type), MethodInfo> methodCache = [];
 
     public static TRet InvokeGenericStatic<TRet>(Type type, string method, Type[] genericTypes, params object[] parameters)
     {

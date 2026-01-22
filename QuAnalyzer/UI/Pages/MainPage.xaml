@@ -5,6 +5,7 @@
     xmlns:menus="using:QuAnalyzer.UI.Menus"
     xmlns:helpers="using:QuAnalyzer.Core.Helpers"
     xmlns:quanalyzer="using:QuAnalyzer"
+    xmlns:sys="using:System"
     MinWidth="1030" MinHeight="600" 
     Background="{ThemeResource SystemChromeAltMediumHighColor}"
     x:Name="me">
@@ -83,9 +84,9 @@
             </Grid.ColumnDefinitions>
             <TextBlock Text="{x:Bind App.CurrentProject.FilePath,FallbackValue='No project has been loaded nor saved.'}" Margin="0,0,20,0" />
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                <TextBlock FontSize="12" Text="{x:Bind x:String.Format('Memory: {0}', helpers:ResourcesWatcher.Instance.MemoryUseFormatted), Mode=OneWay, FallbackValue='-'}" Margin="0,0,20,0" />
-                <TextBlock FontSize="12" Text="{x:Bind x:String.Format('CPU: {0}%,', helpers:ResourcesWatcher.Instance.CPUUsage), Mode=OneWay, FallbackValue='-'}" Margin="0,0,20,0" />
-                <TextBlock FontSize="12" Text="{x:Bind x:String.Format('Threads: {0}', helpers:ResourcesWatcher.Instance.ThreadsCount), Mode=OneWay,FallbackValue='-'}" Margin="0,0,20,0" />
+                <TextBlock FontSize="12" Text="{x:Bind sys:String.Format('Memory: {0}', helpers:ResourcesWatcher.Instance.MemoryUseFormatted), Mode=OneWay, FallbackValue='-'}" Margin="0,0,20,0" />
+                <TextBlock FontSize="12" Text="{x:Bind sys:String.Format('CPU: {0}%,', helpers:ResourcesWatcher.Instance.CPUUsage), Mode=OneWay, FallbackValue='-'}" Margin="0,0,20,0" />
+                <TextBlock FontSize="12" Text="{x:Bind sys:String.Format('Threads: {0}', helpers:ResourcesWatcher.Instance.ThreadsCount), Mode=OneWay,FallbackValue='-'}" Margin="0,0,20,0" />
                 <ToggleButton x:Name="btnTasks" IsChecked="False" BorderThickness="0" Padding="0" IsEnabled="{x:Bind helpers:GlobalTask.Tasks,Converter={StaticResource emptyCollectionToBoolConverter}}" />
                 <StackPanel Orientation="Horizontal">
                     <SymbolIcon Margin="0,0,5,0" Foreground="White" Symbol="List" />

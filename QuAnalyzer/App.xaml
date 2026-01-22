@@ -4,39 +4,63 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:converters="using:CommunityToolkit.WinUI.UI.Converters"
     xmlns:helpers="using:QuAnalyzer.Core.Helpers"
-    xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls"
-    xmlns:utum="using:Uno.Toolkit.UI.Material">
-
+    xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls">
+    <!-- xmlns:utum="using:Uno.Toolkit.UI.Material" -->
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
-                <utum:MaterialToolkitTheme ColorOverrideSource="ms-appx:///Styles/ColorPaletteOverride.xaml" />
-                <ResourceDictionary>
-                    <converters:BoolNegationConverter x:Key="booleanNegator" />
-                    <converters:BoolToVisibilityConverter x:Key="boolToVisibilityConverter" />
-                    <converters:BoolToObjectConverter x:Key="boolToVisibilityNegateConverter" TrueValue="Collapsed" FalseValue="Visible" />
-                    <converters:DoubleToObjectConverter x:Key="doubleGreaterThan99" GreaterThan="99" TrueValue="True" FalseValue="False" />
-                    <converters:DoubleToObjectConverter x:Key="doubleLessThan100" GreaterThan="100" TrueValue="True" FalseValue="False" />
-                    <converters:StringVisibilityConverter x:Key="stringVisibilityConverter" />
-                    <converters:EmptyCollectionToObjectConverter x:Key="collectionVisibilityConverter" EmptyValue="Visible" NotEmptyValue="Collapsed"  />
-                    <converters:EmptyCollectionToObjectConverter x:Key="emptyCollectionToBoolConverter" EmptyValue="False" NotEmptyValue="True" />
-                    <converters:StringFormatConverter x:Key="stringFormatConverter" />
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls"/>
+                <ToolkitResources xmlns="using:Uno.Toolkit.UI"/>
 
-                    <helpers:ImageSourceConverter x:Key="imageSourceConverter" />
+                <!-- <utum:MaterialToolkitTheme ColorOverrideSource="ms-appx:///Styles/ColorPaletteOverride.xaml"/> -->
+                <ResourceDictionary>
+                    <converters:BoolNegationConverter x:Key="booleanNegator"/>
+                    <converters:BoolToVisibilityConverter x:Key="boolToVisibilityConverter"/>
+                    <converters:BoolToObjectConverter x:Key="boolToVisibilityNegateConverter"
+                                                      TrueValue="Collapsed"
+                                                      FalseValue="Visible"/>
+                    <converters:DoubleToObjectConverter x:Key="doubleGreaterThan99"
+                                                        GreaterThan="99"
+                                                        TrueValue="True"
+                                                        FalseValue="False"/>
+                    <converters:DoubleToObjectConverter x:Key="doubleLessThan100"
+                                                        GreaterThan="100"
+                                                        TrueValue="True"
+                                                        FalseValue="False"/>
+                    <converters:DoubleToObjectConverter x:Key="doubleEqualsMinusOne"
+                                                        GreaterThan="-2"
+                                                        LessThan="0"
+                                                        TrueValue="True"
+                                                        FalseValue="False"/>
+                    <converters:StringVisibilityConverter x:Key="stringVisibilityConverter"/>
+                    <converters:EmptyCollectionToObjectConverter x:Key="collectionVisibilityConverter"
+                                                                 EmptyValue="Visible"
+                                                                 NotEmptyValue="Collapsed"/>
+                    <converters:EmptyCollectionToObjectConverter x:Key="emptyCollectionToBoolConverter"
+                                                                 EmptyValue="False"
+                                                                 NotEmptyValue="True"/>
+                    <converters:StringFormatConverter x:Key="stringFormatConverter"/>
+
+                    <helpers:ImageSourceConverter x:Key="imageSourceConverter"/>
 
                     <x:Double x:Key="DialogTitleFontSize">14</x:Double>
                     <x:Double x:Key="DialogMessageFontSize">12</x:Double>
 
-                    <Style TargetType="CommandBar" BasedOn="{StaticResource DefaultCommandBarStyle}">
-                        <Setter Property="OverflowButtonVisibility" Value="Collapsed" />
-                        <Setter Property="DefaultLabelPosition" Value="Right" />
-                        <Setter Property="VerticalContentAlignment" Value="Center" />
-                        <Setter Property="Background" Value="{ThemeResource ControlFillColorDefault}" />
+                    <Style TargetType="CommandBar"
+                           BasedOn="{StaticResource DefaultCommandBarStyle}">
+                        <Setter Property="OverflowButtonVisibility"
+                                Value="Collapsed"/>
+                        <Setter Property="DefaultLabelPosition"
+                                Value="Right"/>
+                        <Setter Property="VerticalContentAlignment"
+                                Value="Center"/>
+                        <Setter Property="Background"
+                                Value="{ThemeResource ControlFillColorDefault}"/>
                     </Style>
 
                     <Style TargetType="controls:DataGridCell">
-                        <Setter Property="FontSize" Value="14" />
+                        <Setter Property="FontSize"
+                                Value="14"/>
                     </Style>
                 </ResourceDictionary>
             </ResourceDictionary.MergedDictionaries>

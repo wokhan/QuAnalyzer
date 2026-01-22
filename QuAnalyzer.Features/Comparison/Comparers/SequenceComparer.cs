@@ -34,8 +34,8 @@ public class SequenceComparer<TItem> : IComparer<IEnumerable<TItem>>, IComparer 
         int internalResult = 0;
         //using (var e1 = x.GetEnumerator())
         //using (var e2 = y.GetEnumerator())
-        var e1 = x.GetEnumerator();
-        var e2 = y.GetEnumerator();
+        var e1 = x!.GetEnumerator();
+        var e2 = y!.GetEnumerator();
         {
             while (internalResult == 0 && e1.MoveNext() && e2.MoveNext())
             {

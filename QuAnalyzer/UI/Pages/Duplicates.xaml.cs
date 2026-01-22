@@ -98,7 +98,7 @@ public partial class Duplicates : Page
 
             var comparer = DynamicComparer.Create(data.ElementType, keys);
 
-            var duplicates = GenericMethodHelper.InvokeGenericStatic<IEnumerable>(typeof(Comparison), nameof(Comparison.GetDuplicates), new[] { data.ElementType }, data, keys, comparer, progressCallback);
+            var duplicates = GenericMethodHelper.InvokeGenericStatic<IEnumerable>(typeof(Comparison), nameof(Comparison.GetDuplicates), [data.ElementType], data, keys, comparer, progressCallback);
 
             if (!KeepDuplicates)
             {

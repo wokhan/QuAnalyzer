@@ -71,7 +71,7 @@ public partial class PatternsPage : Page
 
             return prov.GetQueryable(repo)
                            .Select(attr)
-                           .AsEnumerable()
+                           .AsDynamicEnumerable()
                            .AsParallel()
                            .Select(value => value.ToString())
                            .Select(stringValue => new { stringValue, reg = Features.Patterns.Patterns.GetRegEx(stringValue, SimThreshold) })

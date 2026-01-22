@@ -13,6 +13,8 @@ using QuAnalyzer.UI.Popups;
 
 using Windows.System.Threading;
 
+using Wokhan.Collections.Generic.Extensions;
+
 namespace QuAnalyzer.UI.Pages;
 
 [ObservableObject]
@@ -28,13 +30,13 @@ public partial class Monitor : Page
 
     private ThreadPoolTimer panningDelayTimer;
     private ThreadPoolTimer globalTimer;
-    private List<ThreadPoolTimer> timers = new();
+    private List<ThreadPoolTimer> timers = [];
     private Dictionary<TestDefinition, (TestCase Item, int Index)> instances;
 
-    public ObservableCollection<TestResults> MonitorResultsView { get; } = new();
-    public ObservableCollection<ISeries> MonitorResultsSeries { get; } = new();
+    public ObservableCollection<TestResults> MonitorResultsView { get; } = [];
+    public ObservableCollection<ISeries> MonitorResultsSeries { get; } = [];
 
-    private readonly Dictionary<string, (LineSeries<ObservablePoint> DurationSeries, ColumnSeries<ObservablePoint> ResultSseries)> resultSeriesMappings = new();
+    private readonly Dictionary<string, (LineSeries<ObservablePoint> DurationSeries, ColumnSeries<ObservablePoint> ResultSseries)> resultSeriesMappings = [];
     public double Occurences { get; set; } = 10;
     public double MaxParallel { get; set; } = 1;
 
@@ -56,14 +58,14 @@ public partial class Monitor : Page
         //Labeler = value => Math.Pow(10, value).ToString()
     };
 
-    public ICartesianAxis[] YAxes { get; } = { new Axis(), yLogAxis };
+    public ICartesianAxis[] YAxes { get; } = [new Axis(), yLogAxis];
 
     private static Axis xTimeAxis = new()
     {
         Labeler = value => new DateTime((long)value).ToLongTimeString()
     };
 
-    public ICartesianAxis[] XAxes { get; } = { xTimeAxis };
+    public ICartesianAxis[] XAxes { get; } = [xTimeAxis];
 
     public Monitor()
     {
@@ -149,14 +151,14 @@ public partial class Monitor : Page
         }
 
         //TODO : Values !!!!
-        await Task.Run(() => Monitoring.Run(new[] { testInstance }, null, null, cnt++, 1, 1, ProgressCallback)).ConfigureAwait(false);
+        await Task.Run(() => Monitoring.Run([testInstance], null, null, cnt++, 1, 1, ProgressCallback)).ConfigureAwait(false);
     }
 
-    void logmap(DateTimePoint logPoint, ChartPoint chartPoint)
-    {
-        chartPoint.PrimaryValue = logPoint.Value.HasValue ? Math.Log(logPoint.Value.Value, 10) : 0;
-        chartPoint.SecondaryValue = logPoint.DateTime.Ticks;
-    }
+    // void logmap(DateTimePoint logPoint, ChartPoint chartPoint)
+    // {
+    //     chartPoint.PrimaryValue = logPoint.Value.HasValue ? Math.Log(logPoint.Value.Value, 10) : 0;
+    //     chartPoint.SecondaryValue = logPoint.DateTime.Ticks;
+    // }
 
     private void InitSeries(IEnumerable<TestDefinition> tests)
     {
@@ -234,7 +236,7 @@ public partial class Monitor : Page
     }
 
     [RelayCommand]
-    private async void MonitorClearAllResults()
+    private async Task MonitorClearAllResults()
     {
         if (await Confirm("Are you sure you want to clear all results? This cannot be undone."))
         {
@@ -244,7 +246,7 @@ public partial class Monitor : Page
     }
 
     [RelayCommand(CanExecute = nameof(CanExecuteClearAll))]
-    private async void MonitorClearAll()
+    private async Task MonitorClearAll()
     {
         if (await Confirm("Are you sure you want to remove all monitoring definitions?"))
         {

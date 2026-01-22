@@ -67,7 +67,7 @@ public partial class MonitoringDetails : Page
         }
 
         //TODO: Why a dictionary?
-        CurrentItem.PrecedingSteps.AddAll(lstPrec.SelectedItems.Cast<TestDefinition>().Select(_ => KeyValuePair.Create(_, false)));
+        CurrentItem.PrecedingSteps.AddRange(lstPrec.SelectedItems.Cast<TestDefinition>().Select(_ => KeyValuePair.Create(_, false)));
         CurrentItem.Attributes = String.Join(",", lstAttributes.SelectedItems.Cast<KeyValuePair<string, bool>>().Select(s => s.Key));
 
         var definitions = App.Instance.CurrentProject.TestDefinitions;

@@ -3,7 +3,9 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-      xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls" xmlns:pages="using:QuAnalyzer.UI.Pages"
+      xmlns:controls="using:CommunityToolkit.WinUI.UI.Controls" 
+      xmlns:pages="using:QuAnalyzer.UI.Pages"
+      xmlns:sys="using:System"
       mc:Ignorable="d" x:Name="me"
       d:DesignHeight="450" d:DesignWidth="800">
     <Grid Margin="20">
@@ -31,7 +33,7 @@
             </Grid>
         </Border>
         <Border Grid.Row="1" Padding="10">
-            <TextBlock Text="{x:Bind x:String.Format('Instance name: {0}', CurrentProvider.Name)}" />
+            <TextBlock Text="{x:Bind sys:String.Format('Instance name: {0}', CurrentProvider.Name)}" />
         </Border>
         <controls:DockPanel x:Name="dockRepositories" Grid.Row="2">
             <CommandBar controls:DockPanel.Dock="Top">

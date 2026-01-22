@@ -26,10 +26,20 @@ public partial class ExtendedDataGridView : UserControl
 {
     public IProgress<double> ExportProgressCallback { get; set; }
 
-    public IEnumerable<string> DemoItems { get; } = new[] { "Item #1", "Item #2" };
+    public IEnumerable<string> DemoItems { get; } = ["Item #1", "Item #2"];
 
-    [ObservableProperty]
-    private bool _enableAdvancedFilters;
+
+    public static readonly DependencyProperty EnableAdvancedFiltersProperty =
+        DependencyProperty.Register(nameof(EnableAdvancedFilters), typeof(bool), typeof(ExtendedDataGridView), new PropertyMetadata(false));
+
+    public bool EnableAdvancedFilters
+    {
+        get => (bool)GetValue(EnableAdvancedFiltersProperty);
+        set => SetValue(EnableAdvancedFiltersProperty, value);
+    }
+
+    // [ObservableProperty]
+    // private bool _enableAdvancedFilters;
 
     [ObservableProperty]
     private string _status;
@@ -46,9 +56,9 @@ public partial class ExtendedDataGridView : UserControl
     [ObservableProperty]
     private long _loadedCount;
 
-    public ObservableCollection<string> Grouping { get; } = new();
+    public ObservableCollection<string> Grouping { get; } = [];
 
-    public ObservableCollection<FilterStruct> Filters { get; } = new();
+    public ObservableCollection<FilterStruct> Filters { get; } = [];
 
     [ObservableProperty]
     public bool isFiltersEmpty = true;
@@ -64,7 +74,7 @@ public partial class ExtendedDataGridView : UserControl
         remove => gridData.LoadingRow -= value;
     }
 
-    public ObservableCollection<ComputeStruct> Compute { get; } = new();
+    public ObservableCollection<ComputeStruct> Compute { get; } = [];
 
 
     private string SortOrder
@@ -113,7 +123,7 @@ public partial class ExtendedDataGridView : UserControl
             primaryCommands = commandBar.PrimaryCommands.ToList();
         }
 
-        commandBar.PrimaryCommands.ReplaceAll(CustomCommandBarElements.Concat(primaryCommands));
+        commandBar.PrimaryCommands.ReplaceWith(CustomCommandBarElements.Concat(primaryCommands));
     }
 
     private void Filters_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
@@ -122,7 +132,7 @@ public partial class ExtendedDataGridView : UserControl
     }
 
 
-    private List<ICommandBarElement> addedCommandBarElements = new();
+    private List<ICommandBarElement> addedCommandBarElements = [];
     partial void OnItemsSourceChanged(IEnumerable value)
     {
         ClearAll();
@@ -334,7 +344,7 @@ public partial class ExtendedDataGridView : UserControl
     [ObservableProperty]
     private object customCommandBarContent;
 
-    public IList<ICommandBarElement> CustomCommandBarElements { get; } = new List<ICommandBarElement>();
+    public IList<ICommandBarElement> CustomCommandBarElements { get; } = [];
 
     public DataGridSelectionMode SelectionMode
     {

@@ -26,8 +26,8 @@ namespace QuAnalyzer.Features.Comparison.Comparers.Tests
             var objectB = new MyClassB { PropA = "Test", PropB = 3 };
 
             comparer = new DynamicComparer<MyClassA, MyClassB>(
-                new[] { nameof(MyClassA.Prop1), nameof(MyClassA.Prop2) },
-                new[] { nameof(MyClassB.PropA), nameof(MyClassB.PropB) }
+                [nameof(MyClassA.Prop1), nameof(MyClassA.Prop2)],
+                [nameof(MyClassB.PropA), nameof(MyClassB.PropB)]
             );
             var result = comparer.Compare(objectA, objectB);
 

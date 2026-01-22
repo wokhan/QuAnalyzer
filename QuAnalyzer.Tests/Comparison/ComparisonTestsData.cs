@@ -15,7 +15,7 @@ internal class ComparisonTestsData : IEnumerable<object[]>
         {
             var data = new TestDataGenerator(count, nbDiffs);
 
-            allData.Add(new object[] {
+            allData.Add([
                 data.SourceData,
                 data.TargetData,
                 data.Matches,
@@ -23,7 +23,7 @@ internal class ComparisonTestsData : IEnumerable<object[]>
                 data.SourceDups,
                 data.TargetDups,
                 data.SourceMissing,
-                data.TargetMissing});
+                data.TargetMissing]);
         }
     }
 

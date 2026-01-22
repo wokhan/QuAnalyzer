@@ -18,6 +18,6 @@ public partial class MainMenu : UserControl
     {
         InitializeComponent();
 
-        recentProjects.Items.AddAll(MRUManager.RecentFiles.Select(file => new MenuFlyoutItem() { Text = file.Key, Command = App.Instance.CurrentProject.OpenCommand, CommandParameter = file.Key, IsEnabled = file.Value, Icon = new SymbolIcon(Symbol.OpenFile) }));
+        recentProjects.Items.AddRange(MRUManager.RecentFiles.Select(file => new MenuFlyoutItem() { Text = file.Key, Command = App.Instance.CurrentProject.OpenCommand, CommandParameter = file.Key, IsEnabled = file.Value, Icon = new SymbolIcon(Symbol.OpenFile) }));
     }
 }

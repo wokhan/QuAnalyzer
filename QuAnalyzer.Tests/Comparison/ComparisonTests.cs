@@ -22,7 +22,7 @@ public class ComparisonTests
     {
         var comparer = SharedHelper.GetComparer(sourceData, targetData);
 
-        Comparison.Run(new[] { comparer });
+        Comparison.Run([comparer]);
 
         Assert.Equal(ProgressType.Done, comparer.Results.Progress);
         Assert.Equal(Math.Max(sourceData.Count(), targetData.Count()), comparer.Results.ScannedCount);
